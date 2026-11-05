@@ -1,6 +1,6 @@
 # Finance schemas
 
-The `finance` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `finance` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 ## `IBAN`
@@ -21,7 +21,7 @@ the package, so a typo is caught before it reaches a bank. The printed form
 is refused, not rewritten: strip the spaces and upper-case on the client.
 
 ```ts
-import { ibanSchema } from '@nxgt/zod';
+import { ibanSchema } from '@softistx/zod';
 
 ibanSchema.parse('FR1420041010050500013M02606'); // 'FR1420041010050500013M02606'
 ibanSchema.parse('FR14 2004 1010 0505 0001 3M02 606');
@@ -50,7 +50,7 @@ so a newer Zod 4 may know a code an older one refuses (and the other way
 round for a withdrawn one).
 
 ```ts
-import { currencySchema } from '@nxgt/zod';
+import { currencySchema } from '@softistx/zod';
 
 currencySchema.parse('EUR'); // 'EUR'
 currencySchema.parse('eur');

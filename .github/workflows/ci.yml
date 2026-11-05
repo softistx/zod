@@ -16,9 +16,9 @@ concurrency:
 jobs:
   ci:
     name: CI
-    # GitHub-hosted: this repository is public, so the minutes are free and
-    # unlimited.
-    runs-on: ubuntu-latest
+    # The runner comes from the org variable CI_RUNNER_LIBS, JSON: a string or a
+    # label array; ubuntu-latest when unset.
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}
     # No service to start: the specs are pure. Past 15 minutes it is hung.
     timeout-minutes: 15
     steps:
@@ -65,7 +65,7 @@ jobs:
     # without a lockfile, so an upstream release can turn it red with no
     # change here: read it, do not make it a required check.
     name: Newest peers
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}
     timeout-minutes: 15
     steps:
       - name: Checkout code

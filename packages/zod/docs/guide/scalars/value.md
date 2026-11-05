@@ -1,6 +1,6 @@
 # Value schemas
 
-The `value` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `value` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 These three are about the value itself, not a format: any JSON value, a JSON
@@ -62,7 +62,7 @@ refused.
 
 ```ts
 import { z } from 'zod';
-import { voidSchema } from '@nxgt/zod';
+import { voidSchema } from '@softistx/zod';
 
 voidSchema.parse(null); // null
 voidSchema.parse(0);

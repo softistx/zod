@@ -13,7 +13,7 @@ contains the value.
 
 ## Install
 
-### `TS2307: Cannot find module '@nxgt/zod'` (or its types)
+### `TS2307: Cannot find module '@softistx/zod'` (or its types)
 
 **When:** type-checking an import of the package.
 **Why:** the package is ESM with an `exports` map, which `moduleResolution`
@@ -24,7 +24,7 @@ contains the value.
 { "compilerOptions": { "moduleResolution": "bundler" } }
 ```
 
-### `TS2305: Module '"@nxgt/zod"' has no exported member 'scalarSchemas'`
+### `TS2305: Module '"@softistx/zod"' has no exported member 'scalarSchemas'`
 
 **When:** type-checking an import of the package under `moduleResolution`
 `nodenext` or `node16`, with a version before 0.1.2. Every export is
@@ -34,7 +34,7 @@ extension, which Node's resolution does not complete.
 **Fix:** upgrade to 0.1.2 or later; until then, use `bundler`.
 
 ```sh
-bun add @nxgt/zod@^0.1.2
+bun add @softistx/zod@^0.1.2
 ```
 
 ### Two copies of `zod`
@@ -253,7 +253,7 @@ still works, but the browser reports the refusal.
 before any module script, so Zod never makes the attempt:
 
 ```tsx
-import { ZOD_JITLESS } from '@nxgt/zod/csp';
+import { ZOD_JITLESS } from '@softistx/zod/csp';
 
 <script nonce={nonce} dangerouslySetInnerHTML={{ __html: ZOD_JITLESS }} />;
 ```

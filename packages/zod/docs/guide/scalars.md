@@ -7,7 +7,7 @@ rule of each schema, what it accepts and what it refuses.
 
 ```ts
 import { z } from 'zod';
-import { uuidv7Schema } from '@nxgt/zod';
+import { uuidv7Schema } from '@softistx/zod';
 
 const Order = z.object({ id: uuidv7Schema, note: z.string() });
 
@@ -51,7 +51,7 @@ type of its schema, never `z.ZodType`, and the keys are in code-unit order
 (`HSLA` before `HSL`, `IBAN` before `IP`).
 
 ```ts
-import { scalarSchemas, type ScalarName } from '@nxgt/zod';
+import { scalarSchemas, type ScalarName } from '@softistx/zod';
 
 const name: ScalarName = 'IBAN';
 scalarSchemas[name].parse('FR1420041010050500013M02606');

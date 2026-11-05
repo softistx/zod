@@ -1,6 +1,6 @@
 # String schemas
 
-The `string` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `string` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 ## `NonEmptyString`
@@ -14,7 +14,7 @@ is, not trimmed. "White space" is JavaScript's `\s`: a no-break space
 and is taken.
 
 ```ts
-import { nonEmptyStringSchema } from '@nxgt/zod';
+import { nonEmptyStringSchema } from '@softistx/zod';
 
 nonEmptyStringSchema.parse(' a '); // ' a ', not trimmed
 nonEmptyStringSchema.parse('\u00a0');

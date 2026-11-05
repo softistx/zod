@@ -1,6 +1,6 @@
 # Roadmap
 
-Where `@nxgt/zod` is going. A direction, not a commitment: the version an item
+Where `@softistx/zod` is going. A direction, not a commitment: the version an item
 shipped in is the only number on this page. Items under Next and Later are
 candidates, not promises.
 
@@ -33,7 +33,7 @@ Nothing queued.
 ### 0.2.0
 
 - **`ZOD_JITLESS` for pages under a strict CSP** — an inline boot snippet,
-  exported from `@nxgt/zod/csp` and the root, that turns Zod's `jitless` mode
+  exported from `@softistx/zod/csp` and the root, that turns Zod's `jitless` mode
   on for every copy of Zod on the page, so no `unsafe-eval` violation is
   reported.
 

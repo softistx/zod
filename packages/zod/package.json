@@ -1,5 +1,5 @@
 {
-	"name": "@nxgt/zod",
+	"name": "@softistx/zod",
 	"version": "0.2.0",
 	"description": "Shared Zod 4 building blocks for nxgt: 65 scalar schemas, such as IBAN, UUID, DateTime and IP, the rules @nxgt/graphql-scalars applies",
 	"license": "MIT",
@@ -47,8 +47,8 @@
 		"directory": "packages/zod"
 	},
 	"publishConfig": {
-		"registry": "https://registry.npmjs.org",
-		"access": "public"
+		"registry": "https://npm.pkg.github.com",
+		"access": "restricted"
 	},
 	"scripts": {
 		"build": "bun run ../../build.ts",

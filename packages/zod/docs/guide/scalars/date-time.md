@@ -1,6 +1,6 @@
 # Date and time schemas
 
-The `date-time` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `date-time` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 ## Which one?
@@ -35,7 +35,7 @@ every engine: `…00.123456789Z` comes back as `…00.123Z`. An instant outside
 
 ```ts
 import { z } from 'zod';
-import { dateTimeSchema } from '@nxgt/zod';
+import { dateTimeSchema } from '@softistx/zod';
 
 const date = dateTimeSchema.parse('2024-03-10T12:00:00+02:00'); // Date
 z.encode(dateTimeSchema, date); // '2024-03-10T10:00:00.000Z'
@@ -53,7 +53,7 @@ from a database, without parsing it, is refused:
 
 ```ts
 import { z } from 'zod';
-import { dateTimeSchema } from '@nxgt/zod';
+import { dateTimeSchema } from '@softistx/zod';
 
 z.encode(dateTimeSchema, '2024-03-10T10:00:00.000Z');
 // throws ZodError: Invalid input: expected date, received string
@@ -74,7 +74,7 @@ in half the time zones. An impossible day (`2021-02-30`) is refused. If you
 need arithmetic, parse it yourself where the zone is known.
 
 ```ts
-import { dateSchema } from '@nxgt/zod';
+import { dateSchema } from '@softistx/zod';
 
 dateSchema.parse('2024-02-29'); // '2024-02-29'
 dateSchema.parse('2023-02-29');
@@ -93,7 +93,7 @@ It stays a string and is kept as sent; it is not converted to UTC. `-00:00` is
 refused, as for `DateTime`: write `+00:00` or `Z`.
 
 ```ts
-import { timeSchema } from '@nxgt/zod';
+import { timeSchema } from '@softistx/zod';
 
 timeSchema.parse('10:15:30+02:00'); // '10:15:30+02:00'
 timeSchema.parse('10:15:30');
@@ -112,7 +112,7 @@ A time of day with no offset: it names no instant until a date and a place are
 given. Use `Time` when the offset is part of the value.
 
 ```ts
-import { localTimeSchema } from '@nxgt/zod';
+import { localTimeSchema } from '@softistx/zod';
 
 localTimeSchema.parse('10:15'); // '10:15'
 localTimeSchema.parse('10:15:30Z');
@@ -130,7 +130,7 @@ A date and a time on the wall clock, with no offset. It stays a string, not a
 since `Z` would make it a `DateTime`.
 
 ```ts
-import { localDateTimeSchema } from '@nxgt/zod';
+import { localDateTimeSchema } from '@softistx/zod';
 
 localDateTimeSchema.parse('2024-03-10T10:15'); // '2024-03-10T10:15'
 localDateTimeSchema.parse('2024-03-10T10:15:30Z');
@@ -149,7 +149,7 @@ An ISO 8601 duration, kept as sent. It is not normalised: `PT90M` stays
 `PT90M`.
 
 ```ts
-import { durationSchema } from '@nxgt/zod';
+import { durationSchema } from '@softistx/zod';
 
 durationSchema.parse('P1DT2H'); // 'P1DT2H'
 durationSchema.parse('P1W2D');
@@ -167,7 +167,7 @@ place: it knows nothing of daylight saving, use `TimeZone` for that. `-00:00`
 is refused because no offset is written `+00:00`.
 
 ```ts
-import { utcOffsetSchema } from '@nxgt/zod';
+import { utcOffsetSchema } from '@softistx/zod';
 
 utcOffsetSchema.parse('+05:30'); // '+05:30'
 utcOffsetSchema.parse('-00:00');
@@ -200,7 +200,7 @@ word can be checked: a miscasing whose words still look like IANA words
 IANA name is refused on either.
 
 ```ts
-import { timeZoneSchema } from '@nxgt/zod';
+import { timeZoneSchema } from '@softistx/zod';
 
 timeZoneSchema.parse('Asia/Kolkata'); // 'Asia/Kolkata'
 timeZoneSchema.parse('europe/paris');
@@ -227,7 +227,7 @@ anything but a `Date`.
 
 ```ts
 import { z } from 'zod';
-import { timestampSchema } from '@nxgt/zod';
+import { timestampSchema } from '@softistx/zod';
 
 const date = timestampSchema.parse(1710065730000); // Date
 z.encode(timestampSchema, date); // 1710065730000
