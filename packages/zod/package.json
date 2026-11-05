@@ -1,6 +1,6 @@
 {
 	"name": "@softistx/zod",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Shared Zod 4 building blocks for nxgt: 65 scalar schemas, such as IBAN, UUID, DateTime and IP, the rules @nxgt/graphql-scalars applies",
 	"license": "MIT",
 	"type": "module",
