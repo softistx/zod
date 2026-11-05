@@ -111,6 +111,15 @@ repositories). Locally, `export GITHUB_TOKEN=$(gh auth token)`.
 Workflows run on `${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}`
 and set up Node 24, the self-hosted runners carrying Node 18.
 
+CI stays light (owner, 2026-11-05). `ci.yml` is one job on pull requests only:
+Biome, build, typecheck, tests, `verify:artifacts` and the changeset check;
+the package is the only one, so it runs everything. `nightly.yml` (07:23 UTC
+on `develop`, and `workflow_dispatch`) holds what installs outside the lock:
+`newest-peers` (restore-only Bun cache, `save-cache: 'false'`), beside `full`,
+which runs on the lock and is the one job that **saves** the Bun cache, so
+each night warms the cache develop's pull requests restore. `alert` opens or
+updates one "Nightly run failed" issue, and closes it on the next green run.
+
 **After the first publish**, check
 `gh api /orgs/softistx/packages/npm/zod -q .visibility` answers `private`.
 
@@ -142,7 +151,8 @@ Declared divergences from nxgt-data:
 | `package.json` | no `examples/*` workspace; `test` has no `scripts/redis.ts` step, `typecheck` no examples; no `nxgt:outdated` | there are none |
 | `.changeset/config.json` | `repo` is `softistx/nxgt-zod` | the repository's name |
 | `.github/actions/setup/action.yml` | no `REDISMS_DISABLE_POSTINSTALL` | no Redis here |
-| `.github/workflows/ci.yml` | no `push` trigger, no cache steps, 15-minute timeout | the `push` and caches exist for service binaries; the specs are pure |
+| `.github/workflows/ci.yml`, `nightly.yml` | one job per pull request that runs the whole workspace, no affected selection (`scripts/affected.ts`), no service or tool-binary caches, 15-minute timeout; `nightly.yml` has `full`, `newest-peers` and `alert` only | one package, so a change to it is the whole workspace; the specs are pure |
+| `.github/actions/setup/action.yml` | no `token` input | nothing here installs a private package; the newest-peers step passes `PACKAGES_TOKEN` itself |
 | `bunfig.toml`, `scripts/publish.ts`, `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` | GitHub Packages under `@softistx`, private, as nxgt-janus | the move of 2026-11-04; nxgt-data still publishes `@nxgt/*` to npm |
 | `scripts/verify-artifacts.ts`, `scripts/artifacts/install.ts` | still say `nxgt-data-verify-` and `nxgt-data-artifact-probe` for a temporary directory and probe name | a byte copy; the names are not shown to anyone |
 | `packages/zod/docs/` | no `upgrading.md` | nothing to upgrade from |
