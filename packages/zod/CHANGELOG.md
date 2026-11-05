@@ -1,5 +1,11 @@
 # @softistx/zod
 
+## 0.3.0
+
+### Minor Changes
+
+- [#20](https://github.com/softistx/nxgt-zod/pull/20) [`2aa1ce6`](https://github.com/softistx/nxgt-zod/commit/2aa1ce6852612272bf672965c95af3598fa920b8) Thanks [@SteveGT96](https://github.com/SteveGT96)! - The package moved from `@nxgt/zod` (npm) to `@softistx/zod` on GitHub Packages, private. Nothing in the API changed: replace `@nxgt/zod` with `@softistx/zod` in your imports and `package.json`, and add the `@softistx` scope to `bunfig.toml` with a token that has `read:packages`. `@nxgt/zod` gets no new version.
+
 ## 0.2.0
 
 ### Minor Changes
