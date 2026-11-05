@@ -19,7 +19,14 @@ jobs:
     # The runner comes from the org variable CI_RUNNER_LIBS, JSON: a string or a
     # label array; ubuntu-latest when unset.
     runs-on: ${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}
-    # No service to start: the specs are pure. Past 15 minutes it is hung.
+    # No service to start: the specs are pure. Measured on a laptop: lint 1 s,
+    # build 2 s, typecheck 1 s, tests under 1 s, verify:artifacts 3 s; a
+    # runner is about 2.5 times slower and installs from a cached Bun
+    # directory. Past 15 minutes it is hung.
+    #
+    # One package, so there is nothing to select: the job runs everything, as
+    # it did, and a change to the package is the whole workspace. Extra
+    # matrices (the newest peers) run in nightly.yml.
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -56,31 +63,3 @@ jobs:
           github.event_name == 'pull_request' &&
           github.head_ref != 'changeset-release/develop'
         run: bun run changeset:status
-
-  newest-peers:
-    # The job above runs the lockfile's toolchain: the exact zod each package
-    # pins as a devDependency, the oldest end of its peer range. This one runs
-    # the newest end — the latest zod 4 and TypeScript within the peer range — so a
-    # range stays true after the release that would break it. It resolves
-    # without a lockfile, so an upstream release can turn it red with no
-    # change here: read it, do not make it a required check.
-    name: Newest peers
-    runs-on: ${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}
-    timeout-minutes: 15
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      - name: Setup
-        uses: ./.github/actions/setup
-      - name: Use the newest peers
-        run: bun scripts/newest-peers.ts && rm bun.lock && bun install
-        env:
-          GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
-      - name: Build packages
-        run: bun run build
-      - name: Type checking
-        run: bun run typecheck
-      - name: Run tests
-        run: bun run test
-      - name: Verify the built artifacts load
-        run: bun run verify:artifacts
