@@ -1,6 +1,6 @@
 # Encoding schemas
 
-The `encoding` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `encoding` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share. Every schema here is a string on both sides.
 
 ## Bytes, not strings
@@ -9,7 +9,7 @@ These schemas check the text; `parse` returns the string, not the bytes
 behind it. Decode where you need them:
 
 ```ts
-import { base64Schema } from '@nxgt/zod';
+import { base64Schema } from '@softistx/zod';
 
 const text = base64Schema.parse('aGk='); // 'aGk=', still a string
 const buffer = Buffer.from(text, 'base64'); // Node and Bun
@@ -35,7 +35,7 @@ bytes), `YQ==`, `aGk=` and `a+b/`; refuses `aGk` (no padding), `aGk==`,
 the same byte as `YQ==`, so it is a second spelling of the same bytes.
 
 ```ts
-import { base64Schema } from '@nxgt/zod';
+import { base64Schema } from '@softistx/zod';
 
 base64Schema.parse('YQ=='); // 'YQ=='
 base64Schema.parse('YR==');
@@ -52,7 +52,7 @@ section 5): `-` and `_`, no padding, canonical spelling only. Accepts `''`,
 `a b` and `YR` (a second spelling of `YQ`).
 
 ```ts
-import { base64UrlSchema } from '@nxgt/zod';
+import { base64UrlSchema } from '@softistx/zod';
 
 base64UrlSchema.parse('a-b_'); // 'a-b_'
 base64UrlSchema.parse('YR');
@@ -69,7 +69,7 @@ strings). An odd length is fine (`abc`). Refuses `''`, a `0x` prefix, a space
 and a non-hex digit. For a digest of a known length use `SHA256` or `SHA512`.
 
 ```ts
-import { hexadecimalSchema } from '@nxgt/zod';
+import { hexadecimalSchema } from '@softistx/zod';
 
 hexadecimalSchema.parse('deadBEEF'); // 'deadBEEF'
 hexadecimalSchema.parse('');
@@ -91,7 +91,7 @@ checked, so `at+jwt` access tokens pass. Refuses `a.b.c`, `a.b`, four parts,
 a payload that is not a JSON object, and `''`.
 
 ```ts
-import { jwtSchema } from '@nxgt/zod';
+import { jwtSchema } from '@softistx/zod';
 
 const token =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U';
@@ -114,7 +114,7 @@ digits, in any case (mixed included), kept as sent. Refuses 63 or 65 digits, a
 non-hex digit, a SHA-512 length and `''`.
 
 ```ts
-import { sha256Schema } from '@nxgt/zod';
+import { sha256Schema } from '@softistx/zod';
 
 sha256Schema.parse('A'.repeat(64)); // 'AAAA…', case kept
 sha256Schema.parse('abc');
@@ -134,7 +134,7 @@ hexadecimal digits, in any case, kept as sent; compare it case-insensitively
 as for `SHA256`. Refuses 127 or 129 digits, a SHA-256 length and `''`.
 
 ```ts
-import { sha512Schema } from '@nxgt/zod';
+import { sha512Schema } from '@softistx/zod';
 
 sha512Schema.parse('f'.repeat(128)); // 'ffff…'
 sha512Schema.parse('a'.repeat(64));

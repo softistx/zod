@@ -1,6 +1,6 @@
 # Network schemas
 
-The `network` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `network` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 ## `IPv4`
@@ -10,7 +10,7 @@ Schema `ipv4Schema`. A string on both sides. Accepts
 zero), `1.2.3`, `1.2.3.4/8` (a prefix: use `CIDRv4`) and `::1`.
 
 ```ts
-import { ipv4Schema } from '@nxgt/zod';
+import { ipv4Schema } from '@softistx/zod';
 
 ipv4Schema.parse('192.168.0.1'); // '192.168.0.1'
 ipv4Schema.parse('01.2.3.4');
@@ -29,7 +29,7 @@ The value is returned as sent, never normalised: `2001:DB8::1` and
 compare addresses, parse them first (with `node:net` or an IP library).
 
 ```ts
-import { ipv6Schema } from '@nxgt/zod';
+import { ipv6Schema } from '@softistx/zod';
 
 ipv6Schema.parse('2001:DB8::1'); // '2001:DB8::1', case kept
 ipv6Schema.parse('fe80::1%eth0');
@@ -44,7 +44,7 @@ Schema `ipSchema`. A string on both sides. An address that
 value is not normalised.
 
 ```ts
-import { ipSchema } from '@nxgt/zod';
+import { ipSchema } from '@softistx/zod';
 
 ipSchema.parse('::1'); // '::1'
 ipSchema.parse('example.com');
@@ -60,7 +60,7 @@ and `::/0`. The address need not be the first of the block: `10.0.0.5/8` is
 accepted as sent.
 
 ```ts
-import { cidrv4Schema } from '@nxgt/zod';
+import { cidrv4Schema } from '@softistx/zod';
 
 cidrv4Schema.parse('10.0.0.0/8'); // '10.0.0.0/8'
 cidrv4Schema.parse('10.0.0.0/33');
@@ -75,7 +75,7 @@ address, `/`, and a prefix length from 0 to 128. Accepts `2001:db8::/32`,
 Like `IPv6`, the address is not normalised.
 
 ```ts
-import { cidrv6Schema } from '@nxgt/zod';
+import { cidrv6Schema } from '@softistx/zod';
 
 cidrv6Schema.parse('2001:db8::/32'); // '2001:db8::/32'
 cidrv6Schema.parse('2001:db8::/129');
@@ -91,7 +91,7 @@ the empty string. The case is kept as sent: the spellings of one address are
 different strings, so lowercase them before comparing.
 
 ```ts
-import { macSchema } from '@nxgt/zod';
+import { macSchema } from '@softistx/zod';
 
 macSchema.parse('00:1A:2B:3C:4D:5E'); // '00:1A:2B:3C:4D:5E'
 macSchema.parse('00-1a-2b-3c-4d-5e');
@@ -113,7 +113,7 @@ Accepts `example.com`, `api.example.com` and `localhost`; refuses
 label of 64 characters. It checks the syntax only; nothing is resolved.
 
 ```ts
-import { hostnameSchema } from '@nxgt/zod';
+import { hostnameSchema } from '@softistx/zod';
 
 hostnameSchema.parse('api.example.com.'); // 'api.example.com.'
 hostnameSchema.parse('exa_mple.com');
@@ -130,7 +130,7 @@ digits in all, with no space or separator. Accepts `+33612345678` and
 shape, not that the number exists.
 
 ```ts
-import { phoneNumberSchema } from '@nxgt/zod';
+import { phoneNumberSchema } from '@softistx/zod';
 
 phoneNumberSchema.parse('+33612345678'); // '+33612345678'
 phoneNumberSchema.parse('+33 6 12 34 56 78');
@@ -166,7 +166,7 @@ a default port (`:443`), dot segments (`/a/../b`) and percent-escapes in the
 path.
 
 ```ts
-import { urlSchema } from '@nxgt/zod';
+import { urlSchema } from '@softistx/zod';
 
 urlSchema.parse('https://example.com/a?b=c'); // fine
 urlSchema.parse('https://EXAMPLE.COM:443/a/../b%2f'); // kept as sent
@@ -190,7 +190,7 @@ characters and a domain past 253 are refused. Any case, kept as sent. Only the
 shape is checked, not that the address receives mail.
 
 ```ts
-import { emailAddressSchema } from '@nxgt/zod';
+import { emailAddressSchema } from '@softistx/zod';
 
 emailAddressSchema.parse('ada@example.com'); // 'ada@example.com'
 emailAddressSchema.parse('ada@x.c0m');

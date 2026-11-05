@@ -1,6 +1,6 @@
 # Locale schemas
 
-The `locale` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `locale` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 ## `CountryCode`
@@ -22,7 +22,7 @@ codes that are no country code.
 | `XK` | user-assigned, used for Kosovo but never an ISO code |
 
 ```ts
-import { countryCodeSchema } from '@nxgt/zod';
+import { countryCodeSchema } from '@softistx/zod';
 
 countryCodeSchema.parse('FR'); // 'FR'
 countryCodeSchema.parse('UK');
@@ -62,7 +62,7 @@ the value `parse` returns is the value that was sent. Canonicalise on
 the client before sending:
 
 ```ts
-import { localeSchema } from '@nxgt/zod';
+import { localeSchema } from '@softistx/zod';
 
 localeSchema.parse('fr-FR'); // 'fr-FR'
 localeSchema.parse('fr-fr');

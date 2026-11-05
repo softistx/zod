@@ -1,6 +1,6 @@
 # Color schemas
 
-The `color` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `color` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 A color is a string on both sides, in one canonical spelling that is kept as
@@ -35,7 +35,7 @@ Accepts `#f00`, `#F00`, `#f008`, `#ff0000`, `#FF0000`, `#ff000080` and
 `#ff0000 `, `""` and a number.
 
 ```ts
-import { hexColorCodeSchema } from '@nxgt/zod';
+import { hexColorCodeSchema } from '@softistx/zod';
 
 hexColorCodeSchema.parse('#ff0000'); // '#ff0000'
 hexColorCodeSchema.parse('#F00'); // '#F00'
@@ -55,7 +55,7 @@ Schema `rgbSchema`. A string on both sides:
 `RGB(255, 0, 0)`, `rgb(1.5, 0, 0)` and `""`.
 
 ```ts
-import { rgbSchema } from '@nxgt/zod';
+import { rgbSchema } from '@softistx/zod';
 
 rgbSchema.parse('rgb(255, 0, 0)'); // 'rgb(255, 0, 0)'
 rgbSchema.parse('rgb(256, 0, 0)');
@@ -75,7 +75,7 @@ Schema `rgbaSchema`. A string on both sides:
 `rgba(255,0,0,0.5)`, `rgb(255, 0, 0, 0.5)` and `""`.
 
 ```ts
-import { rgbaSchema } from '@nxgt/zod';
+import { rgbaSchema } from '@softistx/zod';
 
 rgbaSchema.parse('rgba(255, 0, 0, 0.5)'); // 'rgba(255, 0, 0, 0.5)'
 rgbaSchema.parse('rgba(255, 0, 0, .5)');
@@ -95,7 +95,7 @@ lightness as integer percentages from 0% to 100%. Accepts
 `hsl(120.5, 100%, 50%)` and `""`.
 
 ```ts
-import { hslSchema } from '@nxgt/zod';
+import { hslSchema } from '@softistx/zod';
 
 hslSchema.parse('hsl(120, 100%, 50%)'); // 'hsl(120, 100%, 50%)'
 hslSchema.parse('hsl(360, 100%, 50%)');
@@ -113,7 +113,7 @@ Schema `hslaSchema`. A string on both sides:
 `hsl(120, 100%, 50%, 0.5)`, `hsla(120,100%,50%,0.5)` and `""`.
 
 ```ts
-import { hslaSchema } from '@nxgt/zod';
+import { hslaSchema } from '@softistx/zod';
 
 hslaSchema.parse('hsla(120, 100%, 50%, 0.5)'); // 'hsla(120, 100%, 50%, 0.5)'
 hslaSchema.parse('hsla(120, 100%, 50%, 2)');

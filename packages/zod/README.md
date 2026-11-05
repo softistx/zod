@@ -1,4 +1,4 @@
-# @nxgt/zod
+# @softistx/zod
 
 Shared Zod 4 building blocks for nxgt. First the scalar schemas: 65 formats
 (IBAN, UUID, DateTime, IPv4, Long, JSON and more) with the exact rules
@@ -8,8 +8,19 @@ user-friendly messages and i18n; see the [roadmap](docs/roadmap.md).
 
 ## Install
 
+`@softistx/zod` is a private package on GitHub Packages. It moved from
+`@nxgt/zod` (npm), which gets no new version: replace the name in your imports
+and `package.json`. Tell your package manager where the scope lives and give it
+a token with `read:packages`. With Bun, in `bunfig.toml`:
+
+```toml
+[install.scopes]
+"@softistx" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" }
+```
+
 ```sh
-bun add @nxgt/zod zod
+export GITHUB_TOKEN=$(gh auth token)   # locally; CI passes its own secret
+bun add @softistx/zod zod
 ```
 
 `zod` (`>=4.6.5 <5`) and `typescript` (`^6.0.3 || ^7.0.0`) are peers. The package is ESM
@@ -25,7 +36,7 @@ ignore the map.
 
 ```ts
 import { z } from 'zod';
-import { dateTimeSchema, ibanSchema, scalarSchemas } from '@nxgt/zod';
+import { dateTimeSchema, ibanSchema, scalarSchemas } from '@softistx/zod';
 
 ibanSchema.parse('FR1420041010050500013M02606'); // fine
 ibanSchema.safeParse('FR14 2004 1010 0505 0001 3M02 606').success; // false
@@ -44,9 +55,9 @@ The package has three entry points; the root re-exports the other two:
 
 | Import | Holds |
 | --- | --- |
-| `@nxgt/zod` | everything in the two rows below |
-| `@nxgt/zod/scalars` | every scalar schema, `scalarSchemas`, `schemas`, `ScalarName` |
-| `@nxgt/zod/csp` | `ZOD_JITLESS`, the boot snippet for strict-CSP pages (also in the root) |
+| `@softistx/zod` | everything in the two rows below |
+| `@softistx/zod/scalars` | every scalar schema, `scalarSchemas`, `schemas`, `ScalarName` |
+| `@softistx/zod/csp` | `ZOD_JITLESS`, the boot snippet for strict-CSP pages (also in the root) |
 
 ## What it exports
 
@@ -73,7 +84,7 @@ nonce, before any module; every copy of Zod then runs in `jitless` mode. See
 [the guide](docs/guide/csp.md).
 
 ```tsx
-import { ZOD_JITLESS } from '@nxgt/zod/csp';
+import { ZOD_JITLESS } from '@softistx/zod/csp';
 
 // `nonce` is the per-request value your server also puts in the
 // Content-Security-Policy header's `script-src`.

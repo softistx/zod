@@ -1,4 +1,4 @@
-# @nxgt/zod
+# @softistx/zod
 
 ## 0.2.0
 

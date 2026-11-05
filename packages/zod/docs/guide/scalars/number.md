@@ -1,6 +1,6 @@
 # Number schemas
 
-The `number` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `number` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 Integers of 32 bits (as GraphQL's `Int`, which these names follow), finite floats, then the integers
@@ -26,7 +26,7 @@ An integer from 1 to 2147483647. GraphQL's own `Int` is 32 bits, so this one
 is too: a larger number could not be written by a client that follows the spec.
 
 ```ts
-import { positiveIntSchema } from '@nxgt/zod';
+import { positiveIntSchema } from '@softistx/zod';
 
 positiveIntSchema.parse(2147483648);
 // throws ZodError: Too big: expected number to be <=2147483647
@@ -36,7 +36,7 @@ The Int variants and the floats share one shape; each refuses the edge of its
 own range:
 
 ```ts
-import { negativeFloatSchema, negativeIntSchema, nonNegativeFloatSchema, nonNegativeIntSchema, nonPositiveFloatSchema, nonPositiveIntSchema, positiveFloatSchema } from '@nxgt/zod';
+import { negativeFloatSchema, negativeIntSchema, nonNegativeFloatSchema, nonNegativeIntSchema, nonPositiveFloatSchema, nonPositiveIntSchema, positiveFloatSchema } from '@softistx/zod';
 
 nonNegativeIntSchema.parse(0); // 0
 nonNegativeIntSchema.parse(-1);
@@ -105,7 +105,7 @@ is not GraphQL's `Int`: a client's own
 `Long` or `BigInt`.
 
 ```ts
-import { safeIntSchema } from '@nxgt/zod';
+import { safeIntSchema } from '@softistx/zod';
 
 safeIntSchema.parse(9007199254740992);
 // throws ZodError: Too big: expected int to be <=9007199254740991
@@ -117,7 +117,7 @@ Schema `portSchema`. A number on both sides. A TCP or UDP
 port, 0 to 65535; refuses `-1`, `65536` and `80.5`.
 
 ```ts
-import { portSchema } from '@nxgt/zod';
+import { portSchema } from '@softistx/zod';
 
 portSchema.parse(65536);
 // throws ZodError: Too big: expected number to be <=65535
@@ -136,7 +136,7 @@ A `bigint` is not a wire value: `longSchema.parse(5n)` is refused; pass `'5'`.
 
 ```ts
 import { z } from 'zod';
-import { longSchema } from '@nxgt/zod';
+import { longSchema } from '@softistx/zod';
 
 longSchema.parse('9223372036854775807'); // 9223372036854775807n
 longSchema.parse(42); // 42n
@@ -165,7 +165,7 @@ the wire.
 
 ```ts
 import { z } from 'zod';
-import { bigIntSchema } from '@nxgt/zod';
+import { bigIntSchema } from '@softistx/zod';
 
 bigIntSchema.parse('123456789012345678901234567890'); // a bigint
 z.encode(bigIntSchema, 2n ** 80n); // '1208925819614629174706176'

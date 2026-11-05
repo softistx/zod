@@ -1,6 +1,6 @@
 # Identifier schemas
 
-The `identifier` category of `@nxgt/zod`. Each schema is `<name>Schema`, named after the format's
+The `identifier` category of `@softistx/zod`. Each schema is `<name>Schema`, named after the format's
 GraphQL scalar name; the [schemas guide](../scalars.md) covers what they share.
 
 Every identifier is a string on both sides, returned as sent: a value is
@@ -33,7 +33,7 @@ or the nil or the max UUID. `uuidSchema` is a `z.ZodCustomStringFormat<'uuid'>`;
 its issue keeps `format: 'uuid'`.
 
 ```ts
-import { uuidSchema } from '@nxgt/zod';
+import { uuidSchema } from '@softistx/zod';
 
 uuidSchema.parse('550e8400-e29b-41d4-a716-446655440000');
 uuidSchema.parse('FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF'); // the max UUID
@@ -50,7 +50,7 @@ Schema `uuidv4Schema`. A string on both sides. Accepts
 `z.uuidv4()`.
 
 ```ts
-import { uuidv4Schema } from '@nxgt/zod';
+import { uuidv4Schema } from '@softistx/zod';
 
 uuidv4Schema.parse('123e4567-e89b-42d3-a456-426614174000');
 uuidv4Schema.parse('123e4567-e89b-12d3-a456-426614174000');
@@ -64,7 +64,7 @@ Schema `uuidv7Schema`. A string on both sides. Accepts
 (`017f22e2-79b0-7cc3-c8c4-dc0c0c07398f`). It is `z.uuidv7()`.
 
 ```ts
-import { uuidv7Schema } from '@nxgt/zod';
+import { uuidv7Schema } from '@softistx/zod';
 
 uuidv7Schema.parse('017f22e2-79b0-7cc3-98c4-dc0c0c07398f');
 uuidv7Schema.parse('123e4567-e89b-42d3-a456-426614174000');
@@ -82,7 +82,7 @@ Accepts `123e4567-e89b-12d3-a456-426614174000`,
 `z.guid()`.
 
 ```ts
-import { guidSchema } from '@nxgt/zod';
+import { guidSchema } from '@softistx/zod';
 
 guidSchema.parse('ABCDEF01-2345-6789-ABCD-EF0123456789');
 guidSchema.parse('{123e4567-e89b-12d3-a456-426614174000}');
@@ -98,7 +98,7 @@ above 7, an `I`, `L`, `O` or `U`, and a wrong length. It is `z.ulid()`; the case
 is kept.
 
 ```ts
-import { ulidSchema } from '@nxgt/zod';
+import { ulidSchema } from '@softistx/zod';
 
 ulidSchema.parse('01arz3ndektsv4rrffq69g5fav'); // returned as sent
 ulidSchema.parse('81ARZ3NDEKTSV4RRFFQ69G5FAV');
@@ -117,7 +117,7 @@ digits and so lets `1abc` through; `cuid2Schema` adds the leading letter and the
 length bounds.
 
 ```ts
-import { cuid2Schema } from '@nxgt/zod';
+import { cuid2Schema } from '@softistx/zod';
 
 cuid2Schema.parse('tz4a98xxat96iws9zmbrgj3a');
 cuid2Schema.parse('1abc');
@@ -133,7 +133,7 @@ An id made with a custom size or alphabet needs a schema of your own. It is
 `z.nanoid()`.
 
 ```ts
-import { nanoIdSchema } from '@nxgt/zod';
+import { nanoIdSchema } from '@softistx/zod';
 
 nanoIdSchema.parse('V1StGXR8_Z5jdHi6B-myT');
 nanoIdSchema.parse('V1StGXR8_Z5jdHi6B-my');
@@ -148,7 +148,7 @@ Accepts `0ujtsYcgvSTl8PAuAdqWYSMnLOv`; refuses 26 or 28 characters, any other
 character, and a value past the maximum (`aWgEPTl1tmebfsQzFP4bxwgy80W`).
 
 ```ts
-import { ksuidSchema } from '@nxgt/zod';
+import { ksuidSchema } from '@softistx/zod';
 
 ksuidSchema.parse('0ujtsYcgvSTl8PAuAdqWYSMnLOv');
 ksuidSchema.parse('0ujtsYcgvSTl8PAuAdqWYSMnLO');
@@ -165,7 +165,7 @@ character other than `0` or `g` (`9m4e2mr0ui3e8a215n4h`), a `w` to `z` and a
 wrong length.
 
 ```ts
-import { xidSchema } from '@nxgt/zod';
+import { xidSchema } from '@softistx/zod';
 
 xidSchema.parse('9m4e2mr0ui3e8a215n4g');
 xidSchema.parse('9m4e2mr0ui3e8a215n4w');
@@ -182,7 +182,7 @@ digits, a non-hex digit and a leading space.
 It is a string on both sides: map it to your driver's `ObjectId` after parsing.
 
 ```ts
-import { objectIdSchema } from '@nxgt/zod';
+import { objectIdSchema } from '@softistx/zod';
 
 objectIdSchema.parse('507f1f77bcf86cd799439011');
 objectIdSchema.parse('507f1f77bcf86cd79943901');
@@ -212,7 +212,7 @@ refuses a wrong check digit (`0306406153`, `9780306406158`), a lower-case `x`
 length. A client that shows hyphens strips them before it sends.
 
 ```ts
-import { isbnSchema } from '@nxgt/zod';
+import { isbnSchema } from '@softistx/zod';
 
 isbnSchema.parse('9780306406157');
 isbnSchema.parse('978-0-306-40615-7');
@@ -228,7 +228,7 @@ the `v` prefix (`v1.2.3`), a missing part (`1.2`), a leading zero (`01.2.3`,
 `1.2.3-01`), an empty pre-release or build (`1.2.3-`, `1.2.3+`) and a space.
 
 ```ts
-import { semverSchema } from '@nxgt/zod';
+import { semverSchema } from '@softistx/zod';
 
 semverSchema.parse('1.0.0-rc.1+build.5');
 semverSchema.parse('v1.2.3');

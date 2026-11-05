@@ -1,4 +1,4 @@
-# @nxgt/zod docs
+# @softistx/zod docs
 
 Shared Zod 4 building blocks for nxgt. The [README](../README.md) is the npm
 page: install, a quick example and the list of schemas.

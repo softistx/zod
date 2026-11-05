@@ -13,11 +13,11 @@ A module of your own cannot run early enough; an inline script can.
 
 ## How
 
-`@nxgt/zod/csp` (also re-exported by `@nxgt/zod`) exports `ZOD_JITLESS`, the
+`@softistx/zod/csp` (also re-exported by `@softistx/zod`) exports `ZOD_JITLESS`, the
 text of that script:
 
 ```ts
-import { ZOD_JITLESS } from '@nxgt/zod/csp';
+import { ZOD_JITLESS } from '@softistx/zod/csp';
 
 // ZOD_JITLESS === '(globalThis.__zod_globalConfig??={}).jitless=true'
 ```
