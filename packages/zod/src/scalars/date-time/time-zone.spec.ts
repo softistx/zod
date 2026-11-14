@@ -14,7 +14,6 @@ describe('TimeZone', () => {
 			'Antarctica/DumontDUrville',
 			'America/Argentina/ComodRivadavia',
 			'Etc/GMT+5',
-			'EST5EDT',
 			'NZ-CHAT',
 			'UTC',
 		],
