@@ -47,7 +47,7 @@
 		"directory": "packages/zod"
 	},
 	"publishConfig": {
-		"registry": "https://npm.pkg.github.com",
+		"registry": "https://npm.softistx.com",
 		"access": "restricted"
 	},
 	"scripts": {

@@ -8,18 +8,18 @@ user-friendly messages and i18n; see the [roadmap](docs/roadmap.md).
 
 ## Install
 
-`@softistx/zod` is a private package on GitHub Packages. It moved from
+`@softistx/zod` is a private package on the registry npm.softistx.com. It moved from
 `@nxgt/zod` (npm), which gets no new version: replace the name in your imports
 and `package.json`. Tell your package manager where the scope lives and give it
-a token with `read:packages`. With Bun, in `bunfig.toml`:
+the registry token (`NPM_REGISTRY_TOKEN`). With Bun, in `bunfig.toml`:
 
 ```toml
 [install.scopes]
-"@softistx" = { url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" }
+"@softistx" = { url = "https://npm.softistx.com/", token = "$NPM_REGISTRY_TOKEN" }
 ```
 
 ```sh
-export GITHUB_TOKEN=$(gh auth token)   # locally; CI passes its own secret
+export NPM_REGISTRY_TOKEN=...   # locally from ~/.zshenv; CI passes its own secret
 bun add @softistx/zod zod
 ```
 
