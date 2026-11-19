@@ -1,5 +1,11 @@
 # @softistx/zod
 
+## 0.3.1
+
+### Patch Changes
+
+- [#29](https://github.com/softistx/nxgt-zod/pull/29) [`f0aed8e`](https://github.com/softistx/nxgt-zod/commit/f0aed8e3411228d53f16f884a02676d0422810ec) Thanks [@SteveGT96](https://github.com/SteveGT96)! - Publishes publicly to npmjs: `publishConfig` is `{ registry: "https://registry.npmjs.org", access: "public" }`, and the README no longer asks for a registry token. A registry that proxies npmjs keeps working.
+
 ## 0.3.0
 
 ### Minor Changes
