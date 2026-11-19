@@ -5,8 +5,6 @@ export type Counts = {
 	published: number;
 	failed: number;
 	upToDate: number;
-	/** What this run put on npmjs, in publish order. */
-	publishedPackages: { name: string; version: string }[];
 };
 
 type PublishOne = (pkg: Pkg, configDir: string) => Promise<Outcome>;
@@ -26,7 +24,6 @@ export async function publishAll(
 		published: 0,
 		failed: 0,
 		upToDate: 0,
-		publishedPackages: [],
 	};
 	const failedNames = new Set<string>();
 	for (const pkg of packages) {
@@ -51,10 +48,8 @@ export async function publishAll(
 		if (outcome === 'failed') {
 			counts.failed++;
 			failedNames.add(pkg.name);
-		} else if (outcome === 'published') {
-			counts.published++;
-			counts.publishedPackages.push({ name: pkg.name, version: pkg.version });
-		} else counts.upToDate++;
+		} else if (outcome === 'published') counts.published++;
+		else counts.upToDate++;
 	}
 	return counts;
 }

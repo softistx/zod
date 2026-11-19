@@ -15,7 +15,9 @@ npmjs under `@softistx/*`, published only through `publish.yml`.
 `@softistx/zod` was `@nxgt/zod`, public on npm (first publish approved by the
 owner on 2026-10-08). On 2026-11-04 the owner approved moving it to GitHub
 Packages under `@softistx`, private; the old `@nxgt/zod` versions on npm are
-deprecated and get no new release.
+deprecated and get no new release. On 2026-11-19 it became public on npmjs
+(`@softistx/zod`), the only registry; the GitHub Packages and npm.softistx.com
+versions get no new release.
 
 ## Layout
 
@@ -103,9 +105,8 @@ that reaches no consumer).
 - **Every package is public on npmjs and nowhere else** (owner, 2026-11-19):
   `publishConfig` is `{ "registry": "https://registry.npmjs.org", "access":
   "public" }` (`verify:artifacts` checks it), with the changeset config's
-  `access` `public`. Never npm.softistx.com, never GitHub Packages, never two
-  registries (dual publishing once gave one version different bytes per
-  registry).
+  `access` `public`. Never another registry, never two registries
+  (dual publishing once gave one version different bytes per registry).
 - **`publish.yml` is the one workflow that publishes**, with the org secret
   `NPM_TOKEN` (no `environment:`, no repository secret). From an up-to-date
   `develop`, after merging the Version PR, run `bunx changeset tag`, then push
@@ -125,6 +126,7 @@ that reaches no consumer).
   no npm token on the laptop: publishing is for CI.
 - **No registry configuration here**: no `@softistx` dependency, so no
   `bunfig.toml` and no `NPM_REGISTRY_TOKEN`; installs read npmjs.
+
 Workflows run on `${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}`
 and set up Node 24, the self-hosted runners carrying Node 18.
 
@@ -143,15 +145,14 @@ updates one "Nightly run failed" issue, and closes it on the next green run.
 ## Deliberate duplication: do not "clean this up"
 
 Copied **byte for byte** from nxgt-data (a fix goes to nxgt-data first):
-`bunfig.toml`, `.gitignore`, `LICENSE` (also in `packages/zod/`),
-`tsconfig.base.json`, `tsconfig.json`, `scripts/tsconfig.json`, `build.ts`,
-`biome.json`, `scripts/verify-artifacts.ts` with `scripts/artifacts/`,
-`scripts/publish.ts` and its spec, `scripts/workspace.ts` and
-`scripts/newest-peers.ts` with their specs, and `.github/workflows/release.yml`,
+`.gitignore`, `LICENSE`, `tsconfig.base.json`, `tsconfig.json`,
+`scripts/tsconfig.json`, `biome.json`, `scripts/verify-artifacts.ts`,
+`scripts/publish.ts` and `scripts/publish/{package,run,registry,tarball,targets,changesets-output}.ts`
+with their specs, `scripts/workspace.ts` with its spec, `scripts/newest-peers.ts`,
 `.claude/settings.json`, `CLAUDE.md`. Check with the skill's loop:
 
 ```sh
-for f in bunfig.toml .gitignore LICENSE tsconfig.base.json tsconfig.json scripts/tsconfig.json build.ts; do
+for f in .gitignore LICENSE tsconfig.base.json tsconfig.json scripts/tsconfig.json biome.json scripts/verify-artifacts.ts scripts/publish.ts scripts/publish.spec.ts scripts/publish/package.ts scripts/publish/run.ts scripts/publish/registry.ts; do
 	diff -q "$f" ../nxgt-data/"$f" >/dev/null || echo "differs: $f"
 done
 ```
@@ -169,6 +170,8 @@ Declared divergences from nxgt-data:
 | `.changeset/config.json` | `repo` is `softistx/nxgt-zod` | the repository's name |
 | `.github/actions/setup/action.yml` | no `REDISMS_DISABLE_POSTINSTALL` | no Redis here |
 | `.github/workflows/ci.yml`, `nightly.yml` | one job per pull request that runs the whole workspace, no affected selection (`scripts/affected.ts`), no service or tool-binary caches, 15-minute timeout; `nightly.yml` has `full`, `newest-peers` and `alert` only | one package, so a change to it is the whole workspace; the specs are pure |
-| `scripts/publish.ts`, `scripts/publish/*`, `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` | public on npmjs under `@softistx`, through `publish.yml`; no close-issues job (no `close-released-issues` script here) | the owner's decision of 2026-11-19; nxgt-data still publishes `@nxgt/*` to npm |
+| `.github/workflows/publish.yml`, `release.yml` | `publish.yml` has its own header and a 30-minute timeout (one package) and no close-issues job (no `close-released-issues` script here); `release.yml` titles the Version PR in lowercase (`chore: version packages`) | one package; the owner's decision of 2026-11-19 |
+| `scripts/artifacts/manifest.ts`, `registry.ts` and their specs | the npmjs + public pair check; the `registry.ts` comment | the owner's decision of 2026-11-19 |
+| `build.ts`, `scripts/newest-peers.spec.ts`, `scripts/artifacts/siblings.ts` and some artifact specs | comments and fixtures still say `@nxgt/*` where nxgt-data now says `@softistx/*` | a byte copy from before nxgt-data's scope rename; no behaviour differs |
 | `scripts/verify-artifacts.ts`, `scripts/artifacts/install.ts` | still say `nxgt-data-verify-` and `nxgt-data-artifact-probe` for a temporary directory and probe name | a byte copy; the names are not shown to anyone |
 | `packages/zod/docs/` | no `upgrading.md` | nothing to upgrade from |
