@@ -8,18 +8,11 @@ user-friendly messages and i18n; see the [roadmap](docs/roadmap.md).
 
 ## Install
 
-`@softistx/zod` is a private package on the registry npm.softistx.com. It moved from
+Public on npmjs; a registry that proxies npmjs keeps working. It moved from
 `@nxgt/zod` (npm), which gets no new version: replace the name in your imports
-and `package.json`. Tell your package manager where the scope lives and give it
-the registry token (`NPM_REGISTRY_TOKEN`). With Bun, in `bunfig.toml`:
-
-```toml
-[install.scopes]
-"@softistx" = { url = "https://npm.softistx.com/", token = "$NPM_REGISTRY_TOKEN" }
-```
+and `package.json`.
 
 ```sh
-export NPM_REGISTRY_TOKEN=...   # locally from ~/.zshenv; CI passes its own secret
 bun add @softistx/zod zod
 ```
 

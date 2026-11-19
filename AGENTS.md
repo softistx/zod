@@ -5,8 +5,8 @@ Instructions for any coding agent working in `nxgt-zod`.
 ## What this repository is
 
 A library monorepo in the nxgt skeleton (skill `lay-out-a-library-monorepo`;
-nxgt-data is the reference): a Bun workspace whose `packages/*` go to the private registry
-npm.softistx.com under `@softistx/*`, and to GitHub Packages as well until 2026-12-14.
+nxgt-data is the reference): a Bun workspace whose `packages/*` are public on
+npmjs under `@softistx/*`, published only through `publish.yml`.
 
 | package | what it is |
 | --- | --- |
@@ -95,26 +95,36 @@ bun run changeset:status # on a branch cut from develop
 ## Releasing
 
 Changesets. `bun changeset` describes a change; merging to `develop` opens a
-"Version packages" PR, and merging that publishes. A change under `packages/`
-needs a changeset (`bun changeset --empty` for one that reaches no consumer).
-`scripts/publish.ts` skips private packages and, for each of two registries,
-skips a version already there (`isPublished`: a 404 means not published, a 401
-or 403 throws). Every version goes to npm.softistx.com (primary,
-`NPM_REGISTRY_PUBLISH_TOKEN`) then GitHub Packages (`GITHUB_TOKEN`) for 30
-days from 2026-11-14, each with a temporary bunfig and `publishConfig.registry`
-pointed at it for the call (`bun publish --registry` is ignored when the
-manifest sets one); `bun scripts/publish.ts --dry-run` packs without
-publishing (it still reads both registries, so it needs both tokens). Every package's `publishConfig` is
-`{ "registry": "https://npm.softistx.com", "access": "restricted" }`, which
-`verify:artifacts` checks. The release job has `permissions: packages: write`
-for the GitHub Packages copy; registry configuration lives in `bunfig.toml`
-(`[install.scopes] "@softistx"`, `token = "$NPM_REGISTRY_TOKEN"`), never a
-committed `.npmrc`: an unset variable there sends an empty token and a 401. No
-npm environment or `NPM_TOKEN`. Install steps set
-`NPM_REGISTRY_TOKEN: ${{ secrets.NPM_REGISTRY_TOKEN }}` (the setup action takes
-it as its `token` input), the release job also
-`NPM_REGISTRY_PUBLISH_TOKEN`. Locally, `NPM_REGISTRY_TOKEN` comes from
-`~/.zshenv`.
+"Version packages" PR (`release.yml`, which publishes nothing). **Merging that
+PR publishes nothing either: a pushed tag or `gh release create` does.** A
+change under `packages/` needs a changeset (`bun changeset --empty` for one
+that reaches no consumer).
+
+- **Every package is public on npmjs and nowhere else** (owner, 2026-11-19):
+  `publishConfig` is `{ "registry": "https://registry.npmjs.org", "access":
+  "public" }` (`verify:artifacts` checks it), with the changeset config's
+  `access` `public`. Never npm.softistx.com, never GitHub Packages, never two
+  registries (dual publishing once gave one version different bytes per
+  registry).
+- **`publish.yml` is the one workflow that publishes**, with the org secret
+  `NPM_TOKEN` (no `environment:`, no repository secret). From an up-to-date
+  `develop`, after merging the Version PR, run `bunx changeset tag`, then push
+  one tag (`git push origin <pkg>@<ver>`), or `gh release create <tag>
+  --verify-tag`, or `gh workflow run publish.yml --ref develop`. A tag pushed
+  by `GITHUB_TOKEN` triggers nothing, and only a commit on develop publishes
+  (the run refuses any other). The run builds, runs `verify:artifacts`, then
+  `scripts/publish.ts`.
+- **`bun publish`, not `changeset publish`.** `scripts/publish.ts` (with
+  `scripts/publish/*`) packs each package once into a temp directory, publishes
+  that one tarball in dependency order, and skips a version already on npmjs
+  (`isPublished`: a 404 means not published, any other failure throws). An
+  E409 "previously staged" counts as published. After a publish the tarball's
+  sha512 is compared with npmjs's `dist.integrity` (a difference warns). The
+  token is read only from `$NPM_TOKEN`, through a throwaway bunfig; nothing is
+  written to disk or `~/.npmrc`. `PUBLISH_DRY_RUN=1` adds `--dry-run`. There is
+  no npm token on the laptop: publishing is for CI.
+- **No registry configuration here**: no `@softistx` dependency, so no
+  `bunfig.toml` and no `NPM_REGISTRY_TOKEN`; installs read npmjs.
 Workflows run on `${{ fromJSON(vars.CI_RUNNER_LIBS || '"ubuntu-latest"') }}`
 and set up Node 24, the self-hosted runners carrying Node 18.
 
@@ -127,9 +137,8 @@ which runs on the lock and is the one job that **saves** the Bun cache, so
 each night warms the cache develop's pull requests restore. `alert` opens or
 updates one "Nightly run failed" issue, and closes it on the next green run.
 
-**After a publish**, check the version on both registries:
-`npm view @softistx/zod@<v> --registry https://npm.softistx.com`, and
-`gh api /orgs/softistx/packages/npm/zod -q .visibility` answers `private`.
+**After a publish**, check the version:
+`npm view @softistx/zod@<v> --registry https://registry.npmjs.org`.
 
 ## Deliberate duplication: do not "clean this up"
 
@@ -160,6 +169,6 @@ Declared divergences from nxgt-data:
 | `.changeset/config.json` | `repo` is `softistx/nxgt-zod` | the repository's name |
 | `.github/actions/setup/action.yml` | no `REDISMS_DISABLE_POSTINSTALL` | no Redis here |
 | `.github/workflows/ci.yml`, `nightly.yml` | one job per pull request that runs the whole workspace, no affected selection (`scripts/affected.ts`), no service or tool-binary caches, 15-minute timeout; `nightly.yml` has `full`, `newest-peers` and `alert` only | one package, so a change to it is the whole workspace; the specs are pure |
-| `bunfig.toml`, `scripts/publish.ts`, `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` | npm.softistx.com under `@softistx`, private, plus GitHub Packages until 2026-12-14 | the registry switch of 2026-11-14 (SteveGT96/nxgt-docker#58); nxgt-data still publishes `@nxgt/*` to npm |
+| `scripts/publish.ts`, `scripts/publish/*`, `scripts/artifacts/manifest.ts`, the workflows and `.github/actions/setup` | public on npmjs under `@softistx`, through `publish.yml`; no close-issues job (no `close-released-issues` script here) | the owner's decision of 2026-11-19; nxgt-data still publishes `@nxgt/*` to npm |
 | `scripts/verify-artifacts.ts`, `scripts/artifacts/install.ts` | still say `nxgt-data-verify-` and `nxgt-data-artifact-probe` for a temporary directory and probe name | a byte copy; the names are not shown to anyone |
 | `packages/zod/docs/` | no `upgrading.md` | nothing to upgrade from |
