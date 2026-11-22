@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for any coding agent working in `nxgt-zod`.
+Instructions for any coding agent working in `zod`.
 
 ## What this repository is
 
@@ -167,7 +167,7 @@ Declared divergences from nxgt-data:
 | File | Difference | Why |
 | --- | --- | --- |
 | `package.json` | no `examples/*` workspace; `test` has no `scripts/redis.ts` step, `typecheck` no examples; no `nxgt:outdated` | there are none |
-| `.changeset/config.json` | `repo` is `softistx/nxgt-zod` | the repository's name |
+| `.changeset/config.json` | `repo` is `softistx/zod` | the repository's name |
 | `.github/actions/setup/action.yml` | no `REDISMS_DISABLE_POSTINSTALL` | no Redis here |
 | `.github/workflows/ci.yml`, `nightly.yml` | one job per pull request that runs the whole workspace, no affected selection (`scripts/affected.ts`), no service or tool-binary caches, 15-minute timeout; `nightly.yml` has `full`, `newest-peers` and `alert` only | one package, so a change to it is the whole workspace; the specs are pure |
 | `.github/workflows/publish.yml`, `release.yml` | `publish.yml` has its own header and a 30-minute timeout (one package) and no close-issues job (no `close-released-issues` script here); `release.yml` titles the Version PR in lowercase (`chore: version packages`) | one package; the owner's decision of 2026-11-19 |
