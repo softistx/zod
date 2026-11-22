@@ -1,4 +1,4 @@
-# nxgt-zod
+# zod
 
 Shared Zod 4 building blocks for nxgt, in one Bun workspace.
 
