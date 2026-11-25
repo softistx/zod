@@ -11,7 +11,7 @@ Each package's README is its npm page.
 
 ## Development
 
-Bun 1.4.4.
+Bun 1.4.5.
 
 ```sh
 bun install
