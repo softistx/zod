@@ -1,5 +1,11 @@
 # @softistx/zod
 
+## 0.3.2
+
+### Patch Changes
+
+- [#41](https://github.com/softistx/zod/pull/41) [`67d1633`](https://github.com/softistx/zod/commit/67d16330603ea6f0bff85c46724abd6d8c13c8e0) Thanks [@SteveGT96](https://github.com/SteveGT96)! - publish publicly on npmjs
+
 ## 0.3.1
 
 ### Patch Changes
