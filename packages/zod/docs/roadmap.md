@@ -18,9 +18,6 @@ Nothing queued.
 - **User-friendly messages** (candidate) — messages written for the person who
   typed the value, beside the technical ones the schemas carry now.
 - **i18n** (candidate) — those messages in several languages.
-- **Load only the schemas you import** (candidate) — importing any schema loads
-  them all, because the scalars namespace is one object. Per-category entry
-  points stay a candidate if a consumer needs them.
 
 ## Not planned
 
@@ -29,6 +26,14 @@ Nothing queued.
 - **A `DateTime` without an offset** — it names no instant.
 
 ## Shipped
+
+### 0.4.0
+
+- **Load only the schemas you import** — a bundler drops the scalars you do not
+  use.
+- **`scalarExportNames`** — the export name behind each GraphQL scalar name.
+- **Wire schemas for the codecs** — `@softistx/zod/wire` checks a value and
+  keeps it as written.
 
 ### 0.2.0
 

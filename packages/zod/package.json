@@ -4,6 +4,7 @@
 	"description": "Shared Zod 4 building blocks for nxgt: 65 scalar schemas, such as IBAN, UUID, DateTime and IP, the rules @nxgt/graphql-scalars applies",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"files": [
@@ -28,6 +29,11 @@
 			"types": "./dist/csp/index.d.ts",
 			"import": "./dist/csp/index.js",
 			"default": "./dist/csp/index.js"
+		},
+		"./wire": {
+			"types": "./dist/wire/index.d.ts",
+			"import": "./dist/wire/index.js",
+			"default": "./dist/wire/index.js"
 		},
 		"./package.json": "./package.json"
 	},
@@ -59,7 +65,9 @@
 		"entrypoints": [
 			"src/index.ts",
 			"src/scalars/index.ts",
-			"src/csp/index.ts"
+			"src/csp/index.ts",
+			"src/wire/index.ts",
+			"src/scalars/*/*.ts"
 		]
 	},
 	"devDependencies": {

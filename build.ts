@@ -34,7 +34,17 @@ import { withExtensions } from './scripts/artifacts/dts-imports';
 
 const pkg = await Bun.file('package.json').json();
 const name: string = pkg.name;
-const entrypoints: string[] = pkg.nxgt?.entrypoints ?? ['src/index.ts'];
+// A glob (`src/scalars/*/*.ts`) makes each matching module an entry point of
+// its own, specs aside, so it stays a file in dist/ that a bundler can drop.
+const entrypoints: string[] = (
+	(pkg.nxgt?.entrypoints ?? ['src/index.ts']) as string[]
+).flatMap((entry) =>
+	entry.includes('*')
+		? [...new Bun.Glob(entry).scanSync('.')]
+				.filter((file) => !file.endsWith('.spec.ts'))
+				.sort()
+		: [entry],
+);
 
 // Built over the last build, not after deleting it: an editor's TypeScript
 // server that reads `dist/` mid-build then still finds each declaration,
