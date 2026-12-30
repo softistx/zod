@@ -9,6 +9,14 @@ Shared Zod 4 building blocks for nxgt, in one Bun workspace.
 Public on npmjs; a registry that proxies npmjs keeps working.
 Each package's README is its npm page.
 
+## Claude Code plugin
+
+[`plugins/zod`](plugins/zod) holds the `use-zod` skill and the
+`zod-upgrade-assistant` agent, listed in the
+[softistx/plugins](https://github.com/softistx/plugins) marketplace
+(`claude plugin install zod@softistx`). Its package index is generated: run
+`bun run plugins:index` after changing the package's manifest or `docs/`.
+
 ## Development
 
 Bun 1.4.5.
