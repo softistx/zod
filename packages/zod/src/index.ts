@@ -4,3 +4,4 @@
 // `ZOD_JITLESS` is the boot snippet of `@softistx/zod/csp`.
 export * from './csp';
 export * from './scalars';
+export * from './wire';

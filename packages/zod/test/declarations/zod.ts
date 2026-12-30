@@ -9,6 +9,7 @@ import {
 	schemas,
 } from '@softistx/zod';
 import { scalarSchemas as fromScalars } from '@softistx/zod/scalars';
+import { longWireSchema } from '@softistx/zod/wire';
 import { z } from 'zod';
 
 export const user = z.object({
@@ -21,3 +22,5 @@ export const generated = z.object({
 	id: scalarSchemas.UUID,
 	at: fromScalars.DateTime,
 });
+
+export const wire = z.object({ total: longWireSchema });

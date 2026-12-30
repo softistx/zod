@@ -31,14 +31,17 @@ packages/zod/
   src/scalars/<category>/index.ts         one line per scalar
   src/scalars/registry.spec.ts            the guards below
   src/scalars/scalar-schemas.spec.ts      the records' exact types
+  src/wire/index.ts             the codecs without their decode
+  src/tree-shaking.spec.ts      bundles dist/: one scalar stays small
   src/rules/                    helpers shared by several scalars
   src/csp/jitless.ts            ZOD_JITLESS, the boot snippet; jitless.spec.ts runs it in a fresh process
   test/schema-cases.ts          schemaCases, integerCases, refusal
   docs/guide/scalars/<category>.md        one page per category
 ```
 
-Subpaths: `.`, `./scalars` and `./csp` (all in `exports` and `nxgt.entrypoints`).
-`.` re-exports `./scalars` and `./csp` for now.
+Subpaths: `.`, `./scalars`, `./wire` and `./csp` (all in `exports` and
+`nxgt.entrypoints`). `.` re-exports the three others for now. The entry
+`src/scalars/*/*.ts` also builds each scalar as a module of its own.
 
 ## Invariants
 
@@ -53,6 +56,11 @@ Subpaths: `.`, `./scalars` and `./csp` (all in `exports` and `nxgt.entrypoints`)
   section in its category's guide; and `scalar-schemas.spec.ts` fails, at type level, when an
   entry widens to `z.ZodType` or loosens to a plain `z.ZodType<Out, In>`, or
   when a `*Name` widens to `string` (the records would take any key).
+- **A bundle keeps only what it imports.** `sideEffects: false`, each scalar
+  an entry point, and a `/* @__PURE__ */` on every top-level call outside a
+  scalar's own file (the records, the wire schemas). No module may do work on
+  import. `tree-shaking.spec.ts` bundles `dist/`, so build first.
+- **A new codec** also gets a `<name>WireSchema` in `src/wire/`.
 - **A new scalar** is a file, its spec, one line in its category's `index.ts`
   and a guide section. A new category is a folder, a line in `all.ts` and a page.
 - **The rules come from `@nxgt/graphql-scalars`** (nxgt-graphql, `develop`,
@@ -80,7 +88,8 @@ Subpaths: `.`, `./scalars` and `./csp` (all in `exports` and `nxgt.entrypoints`)
   `dts-imports.ts` skips an import written in a comment, and `build.ts`
   checks each declaration with `declarationSpecifiers` after the rewrite.
   `build.ts`, `emit.ts`, `dts-imports.ts` and their specs are byte copies
-  of nxgt-data's again (softistx/nxgt-data#197), so a sync from it is safe.
+  of nxgt-data's (softistx/nxgt-data#197), except the entry-point glob in
+  `build.ts` (see the divergences table), which a sync must keep.
 
 ## The green bar
 
@@ -172,6 +181,7 @@ Declared divergences from nxgt-data:
 | `.github/workflows/ci.yml`, `nightly.yml` | one job per pull request that runs the whole workspace, no affected selection (`scripts/affected.ts`), no service or tool-binary caches, 15-minute timeout; `nightly.yml` has `full`, `newest-peers` and `alert` only | one package, so a change to it is the whole workspace; the specs are pure |
 | `.github/workflows/publish.yml`, `release.yml` | `publish.yml` has its own header and a 30-minute timeout (one package) and no close-issues job (no `close-released-issues` script here); `release.yml` titles the Version PR in lowercase (`chore: version packages`) | one package; the owner's decision of 2026-11-19 |
 | `scripts/artifacts/manifest.ts`, `registry.ts` and their specs | the npmjs + public pair check; the `registry.ts` comment | the owner's decision of 2026-11-19 |
+| `build.ts` | a glob in `nxgt.entrypoints` expands to each matching module, specs aside | each scalar is its own module, for tree-shaking |
 | `build.ts`, `scripts/newest-peers.spec.ts`, `scripts/artifacts/siblings.ts` and some artifact specs | comments and fixtures still say `@nxgt/*` where nxgt-data now says `@softistx/*` | a byte copy from before nxgt-data's scope rename; no behaviour differs |
 | `scripts/verify-artifacts.ts`, `scripts/artifacts/install.ts` | still say `nxgt-data-verify-` and `nxgt-data-artifact-probe` for a temporary directory and probe name | a byte copy; the names are not shown to anyone |
 | `packages/zod/docs/` | no `upgrading.md` | nothing to upgrade from |

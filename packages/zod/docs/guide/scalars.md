@@ -43,6 +43,24 @@ string or a number. A value is checked, never normalised. Four are codecs:
 `schema.parse` and `z.decode` give the decoded value; `z.encode` writes the
 wire value back, checked as strictly.
 
+### Keeping the wire value
+
+`@softistx/zod/wire` (and the root) has each codec without its decode: the
+same input accepted, the same issues, and the value returned as it came.
+
+| Schema | Accepts and returns |
+| --- | --- |
+| `dateTimeWireSchema` | RFC 3339 string |
+| `timestampWireSchema` | milliseconds, a number |
+| `longWireSchema` | decimal string or safe integer, within 64 bits |
+| `bigIntWireSchema` | decimal string or safe integer |
+
+```ts
+import { dateTimeWireSchema } from '@softistx/zod/wire';
+
+dateTimeWireSchema.parse('2024-03-10T12:00:00+02:00'); // the same string
+```
+
 ## Keyed by GraphQL name
 
 `scalarSchemas` holds the schema behind each format under the exact GraphQL
@@ -59,6 +77,19 @@ scalarSchemas[name].parse('FR1420041010050500013M02606');
 
 `schemas` holds the same schemas under the export name without `Schema`
 (`schemas.dateTime`), ordered by the `...Schema` names.
+
+`scalarExportNames` gives the export name behind each GraphQL name, so a
+generator can write an import of one scalar alone:
+
+```ts
+import { scalarExportNames } from '@softistx/zod';
+
+const line = `import { ${scalarExportNames.DateTime} } from '@softistx/zod';`;
+// import { dateTimeSchema } from '@softistx/zod';
+```
+
+Both records hold every scalar, so a bundle that imports one keeps them all.
+Import the schemas by name to keep only those.
 
 ## Adding a schema
 

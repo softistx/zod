@@ -44,12 +44,13 @@ const User = z.object({ iban: ibanSchema, since: dateTimeSchema });
 scalarSchemas.IBAN === ibanSchema; // true
 ```
 
-The package has three entry points; the root re-exports the other two:
+The package has four entry points; the root re-exports the other three:
 
 | Import | Holds |
 | --- | --- |
-| `@softistx/zod` | everything in the two rows below |
-| `@softistx/zod/scalars` | every scalar schema, `scalarSchemas`, `schemas`, `ScalarName` |
+| `@softistx/zod` | everything in the three rows below |
+| `@softistx/zod/scalars` | every scalar schema, `scalarSchemas`, `schemas`, `scalarExportNames`, `ScalarName` |
+| `@softistx/zod/wire` | `dateTimeWireSchema`, `timestampWireSchema`, `bigIntWireSchema`, `longWireSchema` |
 | `@softistx/zod/csp` | `ZOD_JITLESS`, the boot snippet for strict-CSP pages (also in the root) |
 
 ## What it exports
@@ -59,6 +60,9 @@ The package has three entry points; the root re-exports the other two:
 - `scalarSchemas`, keyed by the exact GraphQL name (`scalarSchemas.IBAN`), in
   code-unit order, each entry exactly the schema's own type.
 - `schemas`, keyed by the export name without `Schema` (`schemas.dateTime`).
+- `scalarExportNames`, from each GraphQL name to its export name
+  (`scalarExportNames.DateTime` is `'dateTimeSchema'`), for a generator that
+  writes `import` lines.
 - `ScalarName`, the union of the keys of `scalarSchemas`.
 - `<name>Name`, the GraphQL name beside each schema (`ibanName` is `'IBAN'`),
   which is what `scalarSchemas` is built from.
@@ -68,6 +72,16 @@ Four schemas are codecs: `dateTimeSchema` and `timestampSchema` decode to a
 `Date`, `longSchema` and `bigIntSchema` to a `bigint`; use `z.decode` and
 `z.encode` for the other direction. Read [the guide](docs/guide/scalars.md)
 for the rules they share.
+
+`<codec>WireSchema` checks what its codec checks and keeps the wire value, for
+a consumer that passes it on as it came.
+
+## Bundle size
+
+The package declares `sideEffects: false` and each scalar is a module of its
+own, so a bundler keeps only the schemas you import, plus Zod.
+`scalarSchemas` and `schemas` hold every scalar: importing either one keeps
+them all.
 
 ## Pages under a strict CSP
 
