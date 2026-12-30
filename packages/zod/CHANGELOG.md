@@ -1,5 +1,13 @@
 # @softistx/zod
 
+## 0.4.0
+
+### Minor Changes
+
+- [#46](https://github.com/softistx/zod/pull/46) [`1bb68bc`](https://github.com/softistx/zod/commit/1bb68bc8e3c1192b9bfaff48019d327febb6817d) Thanks [@SteveGT96](https://github.com/SteveGT96)! - - A bundle now keeps only the scalars it imports: the package declares `sideEffects: false` and builds each scalar as its own module ([#13](https://github.com/softistx/zod/issues/13)).
+  - New `scalarExportNames`, from each GraphQL scalar name to its export name ([#14](https://github.com/softistx/zod/issues/14)).
+  - New `dateTimeWireSchema`, `timestampWireSchema`, `bigIntWireSchema` and `longWireSchema`, also on `@softistx/zod/wire`: the codecs' checks, the wire value kept ([#12](https://github.com/softistx/zod/issues/12)).
+
 ## 0.3.2
 
 ### Patch Changes
