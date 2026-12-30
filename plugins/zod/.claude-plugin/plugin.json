@@ -1,0 +1,8 @@
+{
+	"name": "zod",
+	"displayName": "zod",
+	"description": "For applications that use @softistx/zod: a skill that picks the entry point by need (scalar schemas, codecs, wire schemas, the strict-CSP snippet), pointing at the README and docs the package ships. An agent upgrades an app between two versions from the CHANGELOG.",
+	"author": {
+		"name": "softistx"
+	}
+}
