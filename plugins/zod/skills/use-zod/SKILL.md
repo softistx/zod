@@ -1,13 +1,10 @@
 ---
 name: use-zod
 description: >-
-  Validate with @softistx/zod in an application: the 65 scalar schemas (IBAN,
-  UUID, DateTime, IP, Long, JSON and more) with the rules the graphql scalars
-  apply, their codecs and wire schemas, and ZOD_JITLESS for pages under a
-  strict CSP. This is the index: the package ships the detail. Use when an app
-  depends on @softistx/zod; when it validates a format a scalar covers, needs
-  a date or a bigint over JSON, or reports a CSP violation from Zod; or when
-  moving from @nxgt/zod.
+  Validate with @softistx/zod: scalar schemas (IBAN, UUID, DateTime, IP, Long,
+  JSON), codecs, wire schemas, ZOD_JITLESS. Use when an app depends on it,
+  validates such a format, sends a date or bigint over JSON, reports a Zod CSP
+  violation, or moves from @nxgt/zod.
 ---
 
 # Use @softistx/zod
